@@ -1,0 +1,22 @@
+# Build output
+backend/build/
+backend/.gradle/
+*.class
+
+# Editors
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Frontend dependencies and builds (for React later)
+node_modules/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets: never commit these
+.env
+.env.*

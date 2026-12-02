@@ -1,0 +1,6 @@
+# Keeps line endings consistent between Windows and Mac/Linux teammates.
+# gradlew must use LF or it won't run on Mac/Linux; the .bat version needs CRLF.
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
