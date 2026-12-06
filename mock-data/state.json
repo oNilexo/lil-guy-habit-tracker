@@ -1,0 +1,66 @@
+{
+  "pet": {
+    "name": "Lil Guy",
+    "fullness": 72,
+    "status": "HAPPY",
+    "working": false,
+    "equipped": ["party-hat"]
+  },
+  "wallet": {
+    "coins": 15,
+    "food": 3
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Read chapter 5",
+      "dueDate": "2026-12-03",
+      "size": "MEDIUM",
+      "source": "CANVAS",
+      "goalId": 1,
+      "completedAt": null
+    },
+    {
+      "id": 2,
+      "title": "Problem set 4",
+      "dueDate": "2026-12-05",
+      "size": "LARGE",
+      "source": "CANVAS",
+      "goalId": 1,
+      "completedAt": null
+    },
+    {
+      "id": 3,
+      "title": "Go for a 20-minute walk",
+      "dueDate": "2026-12-01",
+      "size": "SMALL",
+      "source": "MANUAL",
+      "goalId": 2,
+      "completedAt": null
+    },
+    {
+      "id": 4,
+      "title": "Clean my desk",
+      "dueDate": "2026-11-30",
+      "size": "SMALL",
+      "source": "MANUAL",
+      "goalId": 2,
+      "completedAt": "2026-12-01T08:00:00Z"
+    }
+  ],
+  "goals": [
+    {
+      "id": 1,
+      "title": "Finish fall quarter",
+      "completed": 0,
+      "total": 2
+    },
+    {
+      "id": 2,
+      "title": "Build healthy habits",
+      "completed": 1,
+      "total": 2
+    }
+  ],
+  "workSession": null
+}
