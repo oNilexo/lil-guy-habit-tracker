@@ -1,0 +1,42 @@
+[
+  {
+    "id": "party-hat",
+    "name": "Party hat",
+    "slot": "PET",
+    "price": 10,
+    "owned": true,
+    "equipped": true
+  },
+  {
+    "id": "sunglasses",
+    "name": "Sunglasses",
+    "slot": "PET",
+    "price": 15,
+    "owned": false,
+    "equipped": false
+  },
+  {
+    "id": "bow-tie",
+    "name": "Bow tie",
+    "slot": "PET",
+    "price": 8,
+    "owned": false,
+    "equipped": false
+  },
+  {
+    "id": "beach-background",
+    "name": "Beach",
+    "slot": "BACKGROUND",
+    "price": 12,
+    "owned": false,
+    "equipped": false
+  },
+  {
+    "id": "snow-forest",
+    "name": "Snowy Forest",
+    "slot": "BACKGROUND",
+    "price": 20,
+    "owned": false,
+    "equipped": false
+  }
+]

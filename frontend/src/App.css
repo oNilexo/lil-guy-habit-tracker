@@ -1,0 +1,23 @@
+body { margin: 0; font-family: system-ui, sans-serif; }
+.home {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 16px;
+  height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.panel { border: 2px solid #333; border-radius: 12px; padding: 12px; }
+.task { border: 1px solid #333; border-radius: 8px; padding: 8px; margin-bottom: 8px; }
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.lil-guy { font-size: 8rem; }
+.hunger-bar { width: 60%; height: 16px; border: 2px solid #333; border-radius: 8px; overflow: hidden; }
+.hunger-fill { height: 100%; background: #4caf50; }
+.right { display: flex; flex-direction: column; gap: 12px; }
+.right button { padding: 8px; border: 2px solid #333; border-radius: 8px; background: #fff; cursor: pointer; }
+.screen { padding: 16px; }
+.screen-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.screen button { padding: 6px 12px; border: 2px solid #333; border-radius: 8px; background: #fff; cursor: pointer; }
+.screen button:disabled { opacity: 0.5; cursor: default; }
+.item-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.item { border: 2px solid #333; border-radius: 12px; padding: 12px; min-width: 120px; display: flex; flex-direction: column; gap: 6px; }
