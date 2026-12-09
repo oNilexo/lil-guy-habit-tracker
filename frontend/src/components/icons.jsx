@@ -76,6 +76,17 @@ export const ResetIcon = (p) => (
   </Svg>
 );
 
+export const CalendarIcon = (p) => (
+  <Svg {...p}>
+    <rect x="3" y="5" width="18" height="16" rx="3" fill="#fff" stroke="currentColor" strokeWidth="2" />
+    <path d="M3 10h18" stroke="currentColor" strokeWidth="2" />
+    <path d="M8 3v4M16 3v4" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" />
+    <circle cx="8.500" cy="14.500" r="1.400" fill="#ff8fb8" />
+    <circle cx="12" cy="14.500" r="1.400" fill="#7c5cff" />
+    <circle cx="15.500" cy="14.500" r="1.400" fill="#4fcf9b" />
+  </Svg>
+);
+
 export const GiftIcon = (p) => (
   <Svg {...p}>
     <rect x="3" y="9" width="18" height="12" rx="2" fill="#ff8fb8" />

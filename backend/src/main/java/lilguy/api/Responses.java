@@ -42,6 +42,13 @@ public class Responses {
     public record WorkSessionView(String startedAt, String endsAt) {
     }
 
+    public record ImportResponse(int added, StateResponse state) {
+    }
+
+    /** POST /calendar/events: one event read from an .ics file. dueDate is "YYYY-MM-DD". */
+    public record CalendarEventView(String uid, String title, String dueDate) {
+    }
+
     /** Any 400 or 501 response */
     public record ErrorResponse(String error) {
     }

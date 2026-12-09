@@ -93,6 +93,10 @@
 .card-head h2 {
   margin: 0;
 }
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
 
 .btn {
   --sh: var(--purple-d);
@@ -455,6 +459,7 @@
 .chip.size-medium { background: #fff0cc; color: #96660a; }
 .chip.size-large { background: #ffd9d9; color: #a63232; }
 .chip.canvas { background: #e3e9ff; color: #3b4fb3; }
+.chip.calendar { background: #efe9ff; color: var(--purple-d); }
 .due { color: var(--muted); }
 .due.late { color: var(--red); font-weight: 700; }
 .reward {
@@ -502,6 +507,10 @@
 .task-form select:focus {
   outline: none;
   border-color: var(--purple);
+}
+.task-form .import-hint {
+  margin: 0;
+  font-size: 0.8rem;
 }
 .form-row {
   display: grid;

@@ -2,6 +2,7 @@ package lilguy.service;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -106,5 +107,18 @@ public class GameService {
     /** "2026-12-01T08:00:00Z", or null when there's no time. */
     private static String toIsoString(Instant instant) {
         return instant == null ? null : instant.truncatedTo(ChronoUnit.SECONDS).toString();
+    }
+
+    /** POST /calendar/import: adds upcoming events as tasks, skipping ones already imported. */
+    public synchronized ImportResponse importCalendar(List<CalendarImport.CalendarEvent> events) {
+        LocalDate today = clock.today();
+        int added = 0;
+        for (CalendarImport.CalendarEvent event : events) {
+            if (event.dueDate().isBefore(today)) continue;   // don't import last month's homework
+            if (!store.markImported(event.uid())) continue;  // already have it
+            store.addTask(event.title(), event.dueDate(), TaskSize.MEDIUM, TaskSource.CALENDAR, null);
+            added++;
+        }
+        return new ImportResponse(added, getState());
     }
 }

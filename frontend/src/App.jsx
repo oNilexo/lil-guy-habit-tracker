@@ -58,6 +58,7 @@ export default function App() {
   const actions = {
     complete: (id) => run(() => api.completeTask(id)),
     addTask: (task) => run(() => api.addTask(task)),
+    importCalendar: (url) => run(() => api.importCalendar(url)),
     feed: () => run(api.feed),
     buy: (id) => run(() => api.buy(id)),
     equip: (id) => run(() => api.equip(id)),

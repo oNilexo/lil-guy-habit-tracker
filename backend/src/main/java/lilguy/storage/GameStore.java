@@ -18,6 +18,7 @@ public class GameStore {
     private final Map<Long, Task> tasks = new LinkedHashMap<>();
     private final Map<Long, Goal> goals = new LinkedHashMap<>();
     private final Set<String> ownedCosmetics = new LinkedHashSet<>();
+    private final Set<String> importedUids = new HashSet<>();
 
     private long nextTaskId = 1;
     private long nextGoalId = 1;
@@ -106,5 +107,10 @@ public class GameStore {
 
     public void setWorkSession(WorkSession workSession) {
         this.workSession = workSession;
+    }
+
+    /** True the first time this UID is seen, false if it was already imported. */
+    public boolean markImported(String uid) {
+        return importedUids.add(uid);
     }
 }

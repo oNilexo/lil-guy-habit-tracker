@@ -167,6 +167,53 @@ export async function addTask({ title, size, dueDate, goalId }) {
   return done("Task added!");
 }
 
+// The Java backend downloads the .ics file (browsers can't, because of CORS) and sends
+// back its events; the game here decides which ones become tasks.
+async function fetchCalendarEvents(url) {
+  let res;
+  try {
+    res = await fetch("/api/calendar/events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url }),
+    });
+  } catch {
+    throw new GameError("Couldn't reach the backend. Is it running on port 7070?");
+  }
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new GameError(body?.error ?? "Couldn't reach the backend. Is it running on port 7070?");
+  }
+  return body; // [{ uid, title, dueDate: "YYYY-MM-DD" }]
+}
+
+export async function importCalendar(url) {
+  const events = await fetchCalendarEvents(url);
+  const g = current();
+  g.importedUids ??= []; // saves from before this feature don't have it
+  const today = toDateString(nowMs());
+
+  let added = 0;
+  for (const event of events) {
+    if (event.dueDate < today) continue; // don't import last month's homework
+    if (g.importedUids.includes(event.uid)) continue; // already imported (even if deleted since)
+    g.importedUids.push(event.uid);
+    g.tasks.push({
+      id: g.nextTaskId++,
+      title: event.title,
+      dueDate: event.dueDate,
+      size: "MEDIUM",
+      source: "CALENDAR",
+      goalId: null,
+      completedAt: null,
+    });
+    added++;
+  }
+
+  if (added === 0) return done("No new upcoming events to import.");
+  return done(`Imported ${added} ${added === 1 ? "task" : "tasks"} from your calendar!`);
+}
+
 export async function feed() {
   const g = current();
   const now = nowMs();

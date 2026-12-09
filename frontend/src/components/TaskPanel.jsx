@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { CheckIcon, CoinIcon, FoodIcon, PlusIcon } from "./icons";
+import ImportCalendar from "./ImportCalendar";
+import { CalendarIcon, CheckIcon, CoinIcon, FoodIcon, PlusIcon } from "./icons";
 import { dueLabel } from "../game/dates";
 import { rewardFor } from "../game/rules";
 
@@ -23,7 +24,8 @@ function Reward({ size, bonus }) {
 
 export default function TaskPanel({ state, today, actions }) {
   const { tasks, goals, pet } = state;
-  const [formOpen, setFormOpen] = useState(false);
+  const [openForm, setOpenForm] = useState(null); // null, "task" or "import": one form at a time
+  const toggle = (form) => setOpenForm((current) => (current === form ? null : form));
   const [title, setTitle] = useState("");
   const [size, setSize] = useState("SMALL");
   const [dueDate, setDueDate] = useState("");
@@ -44,7 +46,7 @@ export default function TaskPanel({ state, today, actions }) {
     if (ok) {
       setTitle("");
       setDueDate("");
-      setFormOpen(false);
+      setOpenForm(null);
     }
   };
 
@@ -52,12 +54,19 @@ export default function TaskPanel({ state, today, actions }) {
     <section className="card task-panel">
       <div className="card-head">
         <h2>Quests</h2>
-        <button className="btn btn-small btn-pink" onClick={() => setFormOpen((o) => !o)}>
-          <PlusIcon size={14} /> {formOpen ? "Close" : "New task"}
-        </button>
+        <div className="card-actions">
+          <button className="btn btn-small btn-ghost" onClick={() => toggle("import")} aria-expanded={openForm === "import"}>
+            <CalendarIcon size={14} /> {openForm === "import" ? "Close" : "Import"}
+          </button>
+          <button className="btn btn-small btn-pink" onClick={() => toggle("task")} aria-expanded={openForm === "task"}>
+            <PlusIcon size={14} /> {openForm === "task" ? "Close" : "New task"}
+          </button>
+        </div>
       </div>
 
-      {formOpen && (
+      {openForm === "import" && <ImportCalendar onImport={actions.importCalendar} onDone={() => setOpenForm(null)} />}
+
+      {openForm === "task" && (
         <form className="task-form" onSubmit={submit}>
           <input autoFocus placeholder="What do you need to do?" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} />
           <div className="form-row">
@@ -105,6 +114,7 @@ export default function TaskPanel({ state, today, actions }) {
                   <span className={`chip size-${t.size.toLowerCase()}`}>{SIZE_LABEL[t.size]}</span>
                   <span className={label === "Overdue" ? "due late" : "due"}>{label}</span>
                   {t.source === "CANVAS" && <span className="chip canvas">Canvas</span>}
+                  {t.source === "CALENDAR" && <span className="chip calendar">Calendar</span>}
                 </div>
                 {t.goalId != null && <div className="task-goal">{goalTitle(t.goalId)}</div>}
               </div>

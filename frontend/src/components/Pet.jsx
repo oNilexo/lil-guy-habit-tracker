@@ -72,7 +72,7 @@ export default function Pet({ status = "HAPPY", working = false, equipped = [], 
       )}
 
       {/* mouth */}
-      {status === "HAPPY" && <path d="M85 124 Q100 142 115 124" fill="#ff6f91" stroke={INK} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
+      {status === "HAPPY" && <path d="M85 124 Q100 142 115 124" fill="#ffe3ee" stroke={INK} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />}
       {status === "HUNGRY" && <path d="M88 134 Q100 124 112 134" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />}
       {status === "SICK" && <path d="M82 134 q6 -7 12 0 t12 0 t12 0" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />}
 
