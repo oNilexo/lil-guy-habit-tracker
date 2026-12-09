@@ -1,0 +1,42 @@
+:root {
+  --ink: #3b2f4a;
+  --muted: #7d7090;
+  --cream: #fff7ef;
+  --pink: #ff8fb8;
+  --pink-d: #d94d86;
+  --purple: #7c5cff;
+  --purple-d: #5a43d6;
+  --mint: #4fcf9b;
+  --mint-d: #2a9f74;
+  --yellow: #ffd34d;
+  --orange: #ff9f5a;
+  --red: #ef5b5b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Fredoka", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, #ffe0ef 0, transparent 38%),
+    radial-gradient(circle at 100% 18%, #dfeaff 0, transparent 38%),
+    var(--cream);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
